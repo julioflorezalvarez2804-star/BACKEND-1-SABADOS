@@ -1,34 +1,45 @@
 package application;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main {
-
-
+    final static int CURRENT_YEAR = 2026;
+    static List<Integer> agesStudentList = new ArrayList<>();
     public static void main(String[] args) {
-        System.out.println("Hello, ");
-        String name;
-        int age;
-        boolean male;
-        int birthYear;
-        // this is a constant variable (final)
 
-        name = "Luis";
-        age = 30;
-        male = true;
+        final String GREETING_MESSAGE = "Saludo Estudiantes de Java";
+        String [] namesStudents = {"Juan", "Maria", "Pedro", "Ana", "Luis"};
+        int [] birthYears = {2000, 1998, 2002, 1995, 2001};
 
-        System.out.println("Mi Nombre es " + name);
-        System.out.println("I am " + age + "years old");
-        System.out.println("Am I male? " + male);
+// 1. Mostramos el saludo
+        showMessage(GREETING_MESSAGE);
 
-        final int CURRENTYEAR = 2026;
+// 2. Llenamos la lista de edades usando el arreglo de años
+        fillAgesList(birthYears);
 
-        int currentYear = 2026;
-        int birthYear = 1996;
-        int calculatedAge = currentYear - birthYear;
-        System.out.println("calculated age: " + calculatedAge);
+// 3. Mostramos la lista final combinando nombres y edades
+        listStudents(namesStudents, agesStudentList);
+    }
+    static void showMessage(String message){
+        System.out.println(message);
+    }
 
-        for (int i = 1; i <= 10; i++) {
-            System.out.println("Iteration: " + i);
+    static int calculatedAge (int birthYear) {
+        return CURRENT_YEAR - birthYear;
+    }
+    static List<Integer> fillAgesList( int[] birthYears) {
+        for (int birthYear : birthYears) {
+            int age = calculatedAge(birthYear);
+            agesStudentList.add(age);
+        }
+        return agesStudentList;
+    }
+    static void listStudents(String [] namesStudents, List <Integer> agesStudents) {
+        System.out.println("lista de estudiantes:");
+        for (int i = 0; i < namesStudents.length; i++){
+            System.out.println(namesStudents[i] + " - Edad: " + agesStudents.get(i));
         }
     }
-}
+
 }
